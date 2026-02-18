@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PokePrice | ポケカ買取価格比較</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">Poke<em>Price</em></span>
+    </a>
+    <nav class="header-nav">
+      <a href="#compare">比較する</a>
+      <a href="#stores">店舗一覧</a>
+      <a href="#how">使い方</a>
+    </nav>
+    <div class="header-cta">
+      <button class="btn-ghost" id="btn-login">ログイン</button>
+      <button class="btn-primary" id="btn-signup">無料で始める</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      リアルタイム更新中 — 10店舗 比較
+    </div>
+    <h1 class="hero-title">
+      ポケカの買取、<br>
+      <em>どこが一番高い？</em>
+    </h1>
+    <p class="hero-sub">
+      個人店・専門店10店舗の買取価格を毎日自動比較。<br>
+      転売er・コレクターが使う、本音の価格情報サービス。
+    </p>
+    <div class="hero-search">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="hero-search-input" placeholder="カード名を入力（例：リザードン）" autocomplete="off">
+        <button class="search-btn" id="hero-search-btn">検索</button>
+      </div>
+      <div class="search-suggest" id="search-suggest"></div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">10</span>
+        <span class="stat-label">比較店舗数</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <span class="stat-num">毎日</span>
+        <span class="stat-label">価格更新</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <span class="stat-num">無料</span>
+        <span class="stat-label">基本プラン</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- COMPARE SECTION -->
+<section class="compare-section" id="compare">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">PRICE COMPARE</div>
+      <h2 class="section-title">買取価格を比較する</h2>
+      <p class="section-desc">カードを選択すると、10店舗の現在の買取価格が一覧で確認できます。</p>
+    </div>
+
+    <!-- Card Selector -->
+    <div class="card-selector">
+      <div class="card-filter-row">
+        <input type="text" id="filter-input" class="filter-input" placeholder="🔍 カード名で絞り込み">
+        <select id="filter-rarity" class="filter-select">
+          <option value="">すべてのレアリティ</option>
+          <option value="SR">SR</option>
+          <option value="UR">UR</option>
+          <option value="SA">SA</option>
+          <option value="IR">IR</option>
+        </select>
+        <select id="filter-set" class="filter-select">
+          <option value="">すべての拡張パック</option>
+        </select>
+      </div>
+      <div class="card-grid" id="card-grid"></div>
+    </div>
+
+    <!-- Price Table -->
+    <div class="price-table-wrap" id="price-table-wrap">
+      <div class="price-table-header">
+        <div class="selected-card-info" id="selected-card-info">
+          <span class="selected-card-emoji" id="selected-card-emoji">⚡</span>
+          <div>
+            <div class="selected-card-name" id="selected-card-name">カードを選択してください</div>
+            <div class="selected-card-meta" id="selected-card-meta">上のカードをクリックで価格比較</div>
+          </div>
+        </div>
+        <div class="table-actions">
+          <button class="tab-btn active" data-condition="all">すべて</button>
+          <button class="tab-btn" data-condition="S">S（美品）</button>
+          <button class="tab-btn" data-condition="A">A（良好）</button>
+          <button class="tab-btn" data-condition="B">B（使用感）</button>
+        </div>
+      </div>
+      <div class="price-table-scroll">
+        <table class="price-table" id="price-table">
+          <thead>
+            <tr>
+              <th class="th-rank">順位</th>
+              <th class="th-store">店舗</th>
+              <th class="th-price">買取価格</th>
+              <th class="th-cond">状態</th>
+              <th class="th-updated">更新日</th>
+              <th class="th-action">アクション</th>
+            </tr>
+          </thead>
+          <tbody id="price-tbody">
+            <tr class="empty-row">
+              <td colspan="6">
+                <div class="empty-state">
+                  <span>⬆️</span>
+                  <p>カードを選択すると<br>買取価格が表示されます</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="member-blur-hint" id="member-blur-hint">
+        <div class="blur-hint-inner">
+          <span>🔒</span>
+          <strong>4位以下の価格は会員限定</strong>
+          <p>無料登録で全10店舗の価格を比較できます</p>
+          <button class="btn-primary" id="unlock-btn">無料で全部見る</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bar Chart -->
+    <div class="bar-chart-wrap" id="bar-chart-wrap" style="display:none">
+      <div class="bar-chart-title">価格グラフ比較</div>
+      <div class="bar-chart" id="bar-chart"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-inner">
+    <div class="section-tag">HOW IT WORKS</div>
+    <h2 class="section-title">3ステップで完了</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">🔍</div>
+        <h3>カードを検索</h3>
+        <p>カード名や拡張パック名で検索。人気カードは即ヒット。</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">📊</div>
+        <h3>価格を比較</h3>
+        <p>10店舗の買取価格を一覧比較。最高値の店舗は自動ハイライト。</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">💰</div>
+        <h3>高く売る</h3>
+        <p>最高値の店舗に持ち込み or 宅配買取で完了。差額は数千円になることも。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORES -->
+<section class="stores-section" id="stores">
+  <div class="section-inner">
+    <div class="section-tag">STORES</div>
+    <h2 class="section-title">比較対象店舗（10店舗）</h2>
+    <p class="section-desc">業界で「筋がいい」と評価される個人店・専門店を厳選。</p>
+    <div class="store-grid" id="store-grid"></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-inner">
+    <div class="section-tag">PRICING</div>
+    <h2 class="section-title">プランを選ぶ</h2>
+    <div class="plans">
+      <!-- Free -->
+      <div class="plan">
+        <div class="plan-label">FREE</div>
+        <div class="plan-price"><span class="plan-yen">¥</span>0<span class="plan-per">/月</span></div>
+        <div class="plan-desc">まず試してみたい方に</div>
+        <ul class="plan-features">
+          <li class="ok">上位3店舗の買取価格</li>
+          <li class="ok">カード検索</li>
+          <li class="ok">価格グラフ（3店舗分）</li>
+          <li class="ng">全10店舗の価格</li>
+          <li class="ng">価格アラート通知</li>
+          <li class="ng">CSV書き出し</li>
+          <li class="ng">高額カードランキング</li>
+        </ul>
+        <button class="btn-ghost plan-btn" id="free-plan-btn">無料で始める</button>
+      </div>
+      <!-- Pro -->
+      <div class="plan plan-featured">
+        <div class="plan-badge">最も人気</div>
+        <div class="plan-label">PRO</div>
+        <div class="plan-price"><span class="plan-yen">¥</span>9,800<span class="plan-per">/月</span></div>
+        <div class="plan-desc">本格的に転売・収集する方に</div>
+        <ul class="plan-features">
+          <li class="ok">全10店舗の買取価格</li>
+          <li class="ok">カード検索 無制限</li>
+          <li class="ok">価格グラフ（全店舗）</li>
+          <li class="ok">価格アラート通知（LINE/メール）</li>
+          <li class="ok">CSVデータ書き出し</li>
+          <li class="ok">高額カードランキング</li>
+          <li class="ok">専用Discordへの招待</li>
+        </ul>
+        <button class="btn-primary plan-btn" id="pro-plan-btn">PRO に申し込む</button>
+        <div class="plan-note">※ キャンセルはいつでも可能</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">Poke<em>Price</em></span>
+    </div>
+    <div class="footer-links">
+      <a href="#">特定商取引法に基づく表記</a>
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">利用規約</a>
+      <a href="#">お問い合わせ</a>
+    </div>
+    <div class="footer-copy">
+      <p class="footer-disclaimer">※ 当サービスはポケモンカードの買取価格情報を提供するプラットフォームです。実際の買取価格は各店舗にてご確認ください。</p>
+      <p>© 2026 PokePrice. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL: Auth -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="login">ログイン</button>
+      <button class="modal-tab" data-tab="signup">新規登録</button>
+    </div>
+
+    <!-- Login -->
+    <div class="modal-form active" id="form-login">
+      <h3 class="modal-title">おかえりなさい</h3>
+      <div class="form-group">
+        <label>メールアドレス</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>パスワード</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <button class="btn-primary full-btn" onclick="closeModal()">ログイン</button>
+      <div class="divider">または</div>
+      <button class="btn-social"><span>G</span>Googleでログイン</button>
+    </div>
+
+    <!-- Signup -->
+    <div class="modal-form" id="form-signup">
+      <h3 class="modal-title">アカウントを作成</h3>
+      <div class="form-group">
+        <label>メールアドレス</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>パスワード（8文字以上）</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <div class="modal-plan-select">
+        <div class="plan-radio selected" data-plan="free">
+          <span class="radio-dot"></span>
+          <div>
+            <strong>無料プラン</strong>
+            <small>上位3店舗まで閲覧可能</small>
+          </div>
+          <span class="plan-price-tag">¥0</span>
+        </div>
+        <div class="plan-radio" data-plan="pro" id="pro-radio">
+          <span class="radio-dot"></span>
+          <div>
+            <strong>PROプラン</strong>
+            <small>全10店舗 + アラート + CSV</small>
+          </div>
+          <span class="plan-price-tag">¥9,800/月</span>
+        </div>
+      </div>
+      <button class="btn-primary full-btn" id="register-btn">登録する</button>
+      <div class="divider">または</div>
+      <button class="btn-social"><span>G</span>Googleで登録</button>
+      <p class="modal-tos">登録することで<a href="#">利用規約</a>と<a href="#">プライバシーポリシー</a>に同意したものとみなされます。</p>
+    </div>
+
+    <!-- Stripe Redirect Notice (PROのみ) -->
+    <div class="stripe-notice" id="stripe-notice" style="display:none">
+      <span>🔒</span>
+      <p>決済ページへ移動します（Stripe）<br><small>安全な決済環境で処理されます</small></p>
+      <button class="btn-primary full-btn" onclick="window.location.href='#stripe-checkout'">決済ページへ →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
